@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-12-01"
 
 subcollection: cloud-databases-gen2
 
@@ -172,11 +172,11 @@ For example, the following configuration sets the backups to be preserved even a
 
 ```sh
 ibmcloud resource service-instance-create \
-  <DATABASE_INSTANCE_NAME> \
-  <DATABASE_SERVICE_NAME> \
-  <DATABASE_SERVICE_PLAN_NAME> \
-  <REGION> \
-  -g <RESOURCE_GROUP> \
+  DATABASE_INSTANCE_NAME \
+  DATABASE_SERVICE_NAME \
+  DATABASE_SERVICE_PLAN_NAME \
+  REGION \
+  -g RESOURCE_GROUP \
   -p '{
     "dataservices": {
       "backups": {"preserve": true}
@@ -266,14 +266,14 @@ To create an on-demand independent backup using the {{site.data.keyword.cloud_no
 
 ```sh
 ibmcloud resource service-instance-create \
-  <BACKUP_INSTANCE_NAME> \
-  <BACKUP_SERVICE_NAME> \
-  <BACKUP_SERVICE_PLAN_NAME> \
-  <REGION> \
-  -g <RESOURCE_GROUP> \
+  BACKUP_INSTANCE_NAME \
+  BACKUP_SERVICE_NAME \
+  BACKUP_SERVICE_PLAN_NAME \
+  REGION \
+  -g RESOURCE_GROUP \
   -p '{
     "dataservices": {
-      "source_dataservice_crn": "<DATABASE_INSTANCE_CRN>"
+      "source_dataservice_crn": "DATABASE_INSTANCE_CRN"
     }
   }'
 ```
@@ -441,7 +441,7 @@ To restore a backup to a new service instance:
 The Resource Controller supports provisioning of database instances, and provisioning and restoring are the responsibility of the Resource Controller CLI. Use the [`resource service-instance-create`](/docs/cli?topic=cli-ibmcloud_commands_resource#ibmcloud_resource_service_instance_create) command.
 
 ```sh
-ibmcloud resource service-instance-create <INSTANCE_NAME> <SERVICE-ID>-gen2-<PLAN NAME> <REGION> -p  '{"dataservices":{"restore_backup_id":"<BACKUP_CRN>"}}'
+ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_ID-gen2-PLAN_NAME REGION -p '{"dataservices":{"restore_backup_id":"BACKUP_CRN"}}'
 ```
 {: pre}
 
@@ -452,10 +452,10 @@ ibmcloud resource service-instance-create mysql-restore-abc databases-for-mysql 
 ```
 {: pre}
 
-* Change the value of `instance_name` to the name that you want for your new instance.
-* The `service-id` is the type of instance (for example, _databases-for-postgresql_, _databases-for-mongodb_,  _databases-for-mysql_).
-* The `region` is where you want the new instance to be located, which can be a different region from the source instance.
-* The `restore_backup_id` is the backup that you want to restore.
+* Change the value of `INSTANCE_NAME` to the name that you want for your new instance.
+* The `SERVICE_ID` is the type of instance (for example, _databases-for-postgresql_, _databases-for-mongodb_, _databases-for-mysql_).
+* The `REGION` is where you want the new instance to be located, which can be a different region from the source instance.
+* The `BACKUP_CRN` is the CRN of the backup that you want to restore.
 
 The previous command will restore a backup to a machine of the same configuration and on the same hosting model as your original deployment.
 
@@ -468,8 +468,7 @@ The previous command will restore a backup to a machine of the same configuratio
 Optional parameters are available through the CLI. Use them if you need to customize resources, change the hosting model, or use a Key Protect key for BYOK encryption on the new instance. See the following example:
 
 ```sh
-ibmcloud resource service-instance-create <INSTANCE_NAME> <SERVICE-ID> gen2-<PLAN NAME> <REGION> -p
-'{"restore_backup_id":"BACKUP_ID","key_protect_key":"KEY_PROTECT_KEY_CRN", "storage_gb":"DESIRED_DISK_IN_GB", "host_flavor": "<VALUE>"}'
+ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_ID gen2-PLAN_NAME REGION -p '{"restore_backup_id":"BACKUP_ID","key_protect_key":"KEY_PROTECT_KEY_CRN", "storage_gb":"DESIRED_DISK_IN_GB", "host_flavor": "HOST_FLAVOR_VALUE"}'
 ```
 {: pre}
 
@@ -587,14 +586,14 @@ To provision an independent backup copy on demand, use the following command:
 
 ```sh
 ibmcloud resource service-instance-create \
-  <BACKUP_INSTANCE_NAME> \
-  <BACKUP_SERVICE_NAME> \
-  <BACKUP_SERVICE_PLAN_NAME> \
-  <REGION> \
-  -g <RESOURCE_GROUP> \
+  BACKUP_INSTANCE_NAME \
+  BACKUP_SERVICE_NAME \
+  BACKUP_SERVICE_PLAN_NAME \
+  REGION \
+  -g RESOURCE_GROUP \
   -p '{
     "dataservices": {
-      "source_backup_crn": "<BACKUP_CRN>"
+      "source_backup_crn": "BACKUP_CRN"
     }
   }'
 ```
@@ -697,7 +696,7 @@ curl -X DELETE \
 To delete an independent backup before its expiration, use the following command:
 
 ```sh
-ibmcloud resource service-instance-delete <BACKUP_CRN> --force
+ibmcloud resource service-instance-delete BACKUP_CRN --force
 ```
 {: pre}
 

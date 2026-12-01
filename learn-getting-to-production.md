@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-06-24"
+lastupdated: "2026-12-01"
 
 keywords: guidance, recommendations, best practices, initial steps, setup
 
@@ -49,5 +49,5 @@ subcollection: cloud-databases-gen2
 - [ ] Complete [Disaster recovery](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-ha-dr) testing. Test restoring your application to a different IBM Cloud region. Ensure you are able to connect to a "restored" database with new connection details.
     * Understand your Recovery Point Objective (RPO) and Recovery Time Objective (RTO) requirements and ensure that you can meet them with your database's configuration.
 
-To resolve a database's UUID, use the command `ibmcloud resource search <UUID>`. Other useful CLI commands are: `ibmcloud cdb about` and `ibmcloud cdb cxn`. For more information, see the [CLI plug-in reference documentation](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference).
+To resolve a database's UUID, use the command `ibmcloud resource search UUID`. Other useful CLI commands are: `ibmcloud cdb about` and `ibmcloud cdb cxn`. For more information, see the [CLI plug-in reference documentation](/docs/cloud-databases-gen2?topic=cloud-databases-gen2-cdb-reference).
 {: .tip}

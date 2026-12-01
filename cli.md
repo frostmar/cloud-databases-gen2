@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-23"
+lastupdated: "2026-12-01"
 
 keywords: cloud databases, migrating, disk size, memory size, CPU size, resources, cli, postgresql administrator, cloud database cli
 
@@ -29,14 +29,14 @@ The {{site.data.keyword.databases-for}} plugin supports only Gen 1 instances. Fo
 You can create an instance by using the following command:
 
 ```sh
-ibmcloud resource service-instance-create <INSTANCE_NAME> <SERVICE_NAME> <SERVICE_PLAN_NAME> <LOCATION> -g <RESOURCE_GROUP>
+ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLAN_NAME LOCATION -g RESOURCE_GROUP
 ```
 {: .pre}
 
 Example of full command for {{site.data.keyword.databases-for-postgresql}}:
 
 ```sh
-ibmcloud resource service-instance-create <INSTANCE_NAME> <SERVICE_NAME> <SERVICE_PLAN_NAME> <LOCATION> -g <RESOURCE_GROUP>  -p '{
+ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLAN_NAME LOCATION -g RESOURCE_GROUP -p '{
    "dataservices":{
       "postgresql": {
          "storage_gb": 10,
@@ -58,7 +58,7 @@ ibmcloud resource service-instance-create <INSTANCE_NAME> <SERVICE_NAME> <SERVIC
 Example of full command for {{site.data.keyword.databases-for-mongodb}}:
 
 ```sh
-ibmcloud resource service-instance-create <INSTANCE_NAME> <SERVICE_NAME> <SERVICE_PLAN_NAME> <LOCATION> -g <RESOURCE_GROUP> -p '{
+ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLAN_NAME LOCATION -g RESOURCE_GROUP -p '{
    "dataservices":{
       "mongodb": {
          "storage_gb": 10,
@@ -79,7 +79,7 @@ ibmcloud resource service-instance-create <INSTANCE_NAME> <SERVICE_NAME> <SERVIC
 Full command for {{site.data.keyword.messagehub}}:
 
 ```sh
-ibmcloud resource service-instance-create <INSTANCE_NAME> <SERVICE_NAME> <SERVICE_PLAN_NAME> <LOCATION> -g <RESOURCE_GROUP> -p '{
+ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLAN_NAME LOCATION -g RESOURCE_GROUP -p '{
    "dataservices":{
       "kafka": {
         "throughput_mb_s": 1000,
@@ -102,7 +102,7 @@ ibmcloud resource service-instance-create <INSTANCE_NAME> <SERVICE_NAME> <SERVIC
 You can get instance information using the following command:
 
 ```sh
-ibmcloud resource service-instance <INSTANCE_NAME> -o JSON
+ibmcloud resource service-instance INSTANCE_NAME -o JSON
 ```
 {: .pre}
 
@@ -112,14 +112,14 @@ ibmcloud resource service-instance <INSTANCE_NAME> -o JSON
 To update your instance (this includes operations, such as scaling and modifying other parts of your service), use the following command:
 
 ```sh
-ibmcloud resource service-instance-update <INSTANCE_NAME> -p '<{FIELDS_TO_UPDATE}>'
+ibmcloud resource service-instance-update INSTANCE_NAME -p '{"FIELDS_TO_UPDATE"}'
 ```
 {: .pre}
 
 Example of full updates for {{site.data.keyword.databases-for-postgresql}}:
 
 ```sh
-ibmcloud resource service-instance-update <INSTANCE_NAME> -p'{
+ibmcloud resource service-instance-update INSTANCE_NAME -p '{
    "dataservices":{
       "postgresql": {
          "storage_gb": 10, <------ Change to the value you desire
@@ -134,7 +134,7 @@ ibmcloud resource service-instance-update <INSTANCE_NAME> -p'{
 Example of full updates for {{site.data.keyword.databases-for-mongodb}}:
 
 ```sh
-ibmcloud resource service-instance-update <INSTANCE_NAME> -p'{
+ibmcloud resource service-instance-update INSTANCE_NAME -p '{
    "dataservices":{
       "mongodb": {
          "storage_gb": 10, <------ Change to the value you desire
@@ -148,7 +148,7 @@ ibmcloud resource service-instance-update <INSTANCE_NAME> -p'{
 Example of full updates for {{site.data.keyword.messagehub}}:
 
 ```sh
-ibmcloud resource service-instance-update <INSTANCE_NAME> -p'{
+ibmcloud resource service-instance-update INSTANCE_NAME -p '{
    "dataservices":{
       "kafka": {
          "throughput_mb_s": 1000, <------ Change to the value you desire
@@ -163,7 +163,7 @@ ibmcloud resource service-instance-update <INSTANCE_NAME> -p'{
 {: #ibmcloud-cdb-restore-instance}
 
 ```sh
-ibmcloud resource service-instance-create <INSTANCE_NAME> <SERVICE_NAME> <SERVICE_PLAN_NAME> <LOCATION> -g <RESOURCE_GROUP>  -p '{
+ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME SERVICE_PLAN_NAME LOCATION -g RESOURCE_GROUP -p '{
    "dataservices":{
       "restore_backup_id": "crn:v1...123-456-7890"
    }

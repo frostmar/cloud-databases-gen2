@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-24"
+lastupdated: "2026-12-01"
 
 subcollection: cloud-databases-gen2
 
@@ -42,11 +42,11 @@ Soft-deleted instances must be restored using the [CLI](/docs/cloud-databases-ge
 By using the CLI, you can delete your existing {{site.data.keyword.cloud}} Databases deployment with the [`ibmcloud resource service-instance-delete`](/docs/cli?topic=cli-ibmcloud_commands_resource#ibmcloud_resource_service_instance_delete) command:
 
 ```sh
-ibmcloud resource service-instance-delete <INSTANCE_NAME_OR_CRN>
+ibmcloud resource service-instance-delete INSTANCE_NAME_OR_CRN
 ```
 {: .pre}
 
-You can further hard-delete an instance by using `ibmcloud resource reclamations` to list soft-deleted instances, followed by `ibmcloud resource reclamation-delete <RECLAMATION ID>` to hard-delete it.
+You can further hard-delete an instance by using `ibmcloud resource reclamations` to list soft-deleted instances, followed by `ibmcloud resource reclamation-delete RECLAMATION_ID` to hard-delete it.
 
 Instances hard-deleted by `ibmcloud resource reclamation-delete` are unrecoverable and cannot be restored.
 {: .important}
@@ -65,7 +65,7 @@ ibmcloud resource reclamations
 Then, use the following command to recover them:
 
 ```sh
-ibmcloud resource reclamation-restore <RECLAMATION ID>
+ibmcloud resource reclamation-restore RECLAMATION_ID
 ```
 {: .pre}
 

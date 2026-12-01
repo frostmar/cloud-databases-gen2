@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-11"
+lastupdated: "2026-12-01"
 
 keywords: postgresql, databases, gen 2, postgresql connection strings, postgresql connection ibm application
 
@@ -88,7 +88,7 @@ Install and verify the required database client, and connect to the database usi
 
 | Service | Client tool | Sample command |
 | --- | --- | --- |
-| {{site.data.keyword.databases-for-postgresql}} | `psql` | You can connect to the VSI from a local environment by sending the root certificate from a local machine to a VSI.`$  PGPASSWORD=$PASSWORD psql “<PASSWORD>` You can verify your connection with the following command (optional):`$ /list` |
+| {{site.data.keyword.databases-for-postgresql}} | `psql` | You can connect to the VSI from a local environment by sending the root certificate from a local machine to a VSI: `$ PGPASSWORD=PASSWORD psql`. You can verify your connection with the following command (optional): `\list` |
 | {{site.data.keyword.databases-for-mongodb}} | `mongosh` | You can verify your connection with the following command:`--eval "db.stats()"` |
 {: caption="Client tools and example connection commands for private access" }
 
