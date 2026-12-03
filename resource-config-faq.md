@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-02-25"
+lastupdated: "2026-12-01"
 
 subcollection: cloud-databases-gen2
 
@@ -40,7 +40,7 @@ After you have selected the specific IBM Cloud Databases instance from the Resou
 The [{{site.data.keyword.databases-for}} CLI plug-in](/docs/cloud-databases?topic=cloud-databases-cdb-reference){: external} can retrieve your instance's current resource configuration, by using the `ibmcloud cdb deployment-groups` command. The `ibmcloud cdb deployment-groups` displays the scaling group values for a deployment's members. The scaling groups relate to Memory, CPU, and Disk. The default group is named "member". Use a command like:
 
 ```sh
-ibmcloud cdb deployment-groups <INSTANCE_NAME_OR_CRN>
+ibmcloud cdb deployment-groups INSTANCE_NAME_OR_CRN
 ```
 {: pre}
 

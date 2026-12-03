@@ -1,7 +1,7 @@
 ---
 copyright:
   years: 2026
-lastupdated: "2026-10-30"
+lastupdated: "2026-12-01"
 
 subcollection: cloud-databases-gen2
 
@@ -57,8 +57,8 @@ If you want to set up a more restrictive authorization policy, configure your po
 
 1. Create an authorization policy to allow the {{site.data.keyword.databases-for}} service to access the {{site.data.keyword.keymanagementserviceshort}} service instance on the CLI. For a full set of arguments, see the [IAM CLI reference](/docs/cli?topic=cli-ibmcloud_commands_iam#ibmcloud_iam_authorization_policy_create).
 
-```bash
-ibmcloud iam authorization-policy-create <SERVICE-NAME> kms "Reader,AuthorizationDelegator"
+```sh
+ibmcloud iam authorization-policy-create SERVICE_NAME kms "Reader,AuthorizationDelegator"
 ```
 {: codeblock}
 
@@ -145,8 +145,8 @@ If provisioning from the catalog page, select the {{site.data.keyword.keymanagem
 
 In the CLI, use the `dataservices.encryption.disk` parameter in the parameters JSON object to assign a root key CRN to your service instance.
 
-```bash
-ibmcloud resource service-instance-create <INSTANCE-NAME> <SERVICE-NAME> <PLAN-NAME> REGION -p '{"dataservices":{"encryption":{"disk":"KMS_KEY_CRN"}}}'
+```sh
+ibmcloud resource service-instance-create INSTANCE_NAME SERVICE_NAME PLAN_NAME REGION -p '{"dataservices":{"encryption":{"disk":"KMS_KEY_CRN"}}}'
 ```
 {: codeblock}
 

@@ -2,7 +2,7 @@
 
 copyright:
   years:  2026
-lastupdated: "2026-10-15"
+lastupdated: "2026-12-01"
 
 keywords: restricting access to cloud databases, restricting access to ICD, Elasticsearch cbr, mongodb cbr, postgresql cbr, redis cbr, mysql cbr, rabbitmq cbr, valkey cbr
 
@@ -96,7 +96,7 @@ To create network zones in the CLI, use the `cbr-zone-create` command to add res
 Create a zone by using a command like:
 
 ```sh
-ibmcloud cbr zone-create --addresses=1.1.1.1,5.5.5.5 --name=<NAME>
+ibmcloud cbr zone-create --addresses=1.1.1.1,5.5.5.5 --name=NAME
 ```
 {: .pre}
 
@@ -159,11 +159,11 @@ module "ibm_cbr" "zone" {
 Update a zone by using a command like:
 
 ```sh
-ibmcloud cbr zone-update <ZONE-ID> --addresses=1.2.3.4 --name=<NAME>
+ibmcloud cbr zone-update ZONE_ID --addresses=1.2.3.4 --name=NAME
 ```
 {: .pre}
 
-Updating requires the `ZONE-ID`, not the zone name. Use the following command to list your zones and retrieve the relevant `ZONE-ID`:
+Updating requires the `ZONE_ID`, not the zone name. Use the following command to list your zones and retrieve the relevant `ZONE_ID`:
 
 ```sh
 ibmcloud cbr zones
@@ -179,7 +179,7 @@ The `zone-update` command is an overwrite. Include all of the fields that are re
 Delete a zone by using a command like:
 
 ```sh
-ibmcloud cbr zone-delete <ZONE-ID>
+ibmcloud cbr zone-delete ZONE_ID
 ```
 {: .pre}
 
@@ -243,7 +243,7 @@ All the other parameters that follow are explained in the [CBR plugin reference 
 Example command for creating a CBR Rule:
 
 ```sh
-ibmcloud cbr rule-create --enforcement-mode enabled --context-attributes "networkZoneId=<ZONE-ID>" --resource-group-id <RESOURCE_GROUP_ID> --service-name <SERVICE-NAME> --service-instance <SERVICE-INSTANCE> --api-types crn:v1:bluemix:public:context-based-restrictions::::api-type:data-plane --description <DESCRIPTION>
+ibmcloud cbr rule-create --enforcement-mode enabled --context-attributes "networkZoneId=ZONE_ID" --resource-group-id RESOURCE_GROUP_ID --service-name SERVICE_NAME --service-instance SERVICE_INSTANCE --api-types crn:v1:bluemix:public:context-based-restrictions::::api-type:data-plane --description DESCRIPTION
 ```
 {: .pre}
 
@@ -260,14 +260,14 @@ The only `api-type` option currently supported by {{site.data.keyword.databases-
 Example command for updating a CBR rule:
 
 ```sh
-ibmcloud cbr rule-update <RULE-ID> --enforcement-mode disabled --context-attributes="networkZoneId=<ZONE-ID>" --resource-group-id   <RESOURCE_GROUP_ID> --service-name <SERVICE_NAME> --api-types crn:v1:bluemix:public:context-based-restrictions::::api-type:data-plane --description    <DESCRIPTION>
+ibmcloud cbr rule-update RULE_ID --enforcement-mode disabled --context-attributes="networkZoneId=ZONE_ID" --resource-group-id RESOURCE_GROUP_ID --service-name SERVICE_NAME --api-types crn:v1:bluemix:public:context-based-restrictions::::api-type:data-plane --description DESCRIPTION
 ```
 {: .pre}
 
 The `rule-update` command is an overwrite. Include all of the fields that are required as if you are creating the rule from scratch. If you omit any required fields, the rule overwrites those missing fields as empty, and the rule might fail because some of those fields are required, regardless of whether they are changing the rule.
 {: .important}
 
-Updating requires the `RULE-ID`, not the rule name. Use the following command to list your rules and retrieve the relevant `RULE-ID`:
+Updating requires the `RULE_ID`, not the rule name. Use the following command to list your rules and retrieve the relevant `RULE_ID`:
 
 ```sh
 ibmcloud cbr rules
@@ -281,11 +281,11 @@ ibmcloud cbr rules
 Delete a rule by using a command like:
 
 ```sh
-ibmcloud cbr rule-delete <RULE-ID>
+ibmcloud cbr rule-delete RULE_ID
 ```
 {: .pre}
 
-Use `ibmcloud cbr <command> — help` for a full list of options and parameters. For example, `ibmcloud cbr rule-create — help` outputs parameters for rule creation.
+Use `ibmcloud cbr COMMAND --help` for a full list of options and parameters. For example, `ibmcloud cbr rule-create --help` outputs parameters for rule creation.
 {: .tip}
 
 

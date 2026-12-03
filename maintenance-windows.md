@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-23"
+lastupdated: "2026-12-01"
 
 keywords: maintenance window, maintenance start time, scheduled maintenance, emergency maintenance, postgresql maintenance window, mongodb maintenance window
 
@@ -110,11 +110,11 @@ You can set a specific maintenance window by using the following command:
 
 ```sh
 ibmcloud resource service-instance-create \
-  <INSTANCE_NAME> \
-  <SERVICE_NAME> \
-  <SERVICE_PLAN_NAME> \
-  <LOCATION> \
-  -g <RESOURCE_GROUP> \
+  INSTANCE_NAME \
+  SERVICE_NAME \
+  SERVICE_PLAN_NAME \
+  LOCATION \
+  -g RESOURCE_GROUP \
   -p '{
     "dataservices": {
       "maintenance": {
@@ -132,11 +132,11 @@ You can set `system_assigned` maintenance window by using the following commands
 
 ```sh
 ibmcloud resource service-instance-create \
-  <INSTANCE_NAME> \
-  <SERVICE_NAME> \
-  <SERVICE_PLAN_NAME> \
-  <LOCATION> \
-  -g <RESOURCE_GROUP> \
+  INSTANCE_NAME \
+  SERVICE_NAME \
+  SERVICE_PLAN_NAME \
+  LOCATION \
+  -g RESOURCE_GROUP \
   -p '{
     "dataservices": {
       "maintenance": {
